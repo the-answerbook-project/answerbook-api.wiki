@@ -294,10 +294,6 @@ This style option indicates whether labels (Roman numbers) for subparts should b
 ```yaml
 labelled subparts: true
 ```
-<details>
-<summary><strong>Appearance</strong></Summary>
-![image](uploads/6e27d8f6a6a562b74aacaf76436ecc4e/image.png)
-</details>
 
 ## Question keywords
 
@@ -373,10 +369,7 @@ This style option indicates whether weights of each part of the current question
 4:
   show part weights: true
 ```
-<details>
-<summary><strong>Appearance</strong></Summary>
-![image](uploads/7a1a36bc48561765df76b8d55bbdbd48/image.png)
-</details>
+
 
 **Related topics**:
 - The [`show subpart weights`](#show-subpart-weights) keyword.
@@ -441,10 +434,6 @@ This style option indicates whether weights of each section (or subpart) of the 
   a:
     show subpart weights: true
 ```
-<details>
-<summary><strong>Appearance</strong></Summary>
-![image](uploads/b76440e66445da5c5cf8f5ca235e6f8a/image.png)
-</details>
 
 **Related topics**:
 - The [`show part weights`](#show-part-weights) keyword.
