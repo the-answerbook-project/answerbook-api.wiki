@@ -1,10 +1,6 @@
 # Keyword reference for the exam YAML file
 
-This document lists the configuration options for an exam YAML file
-
-- For the basics of the YAML syntax, follow [this link](https://docs.ansible.com/ansible/latest/reference_appendices/YAMLSyntax.html)
-- To view a YAML template containing _all keywords_ follow [this link](YAML-template).
-- To view a more "realistic" example of an exam YAML file with more meaningful content, see the [YAML example](YAML-example)
+This document lists the configuration options for an exam YAML file. For the basics of the YAML syntax, follow [this link](https://docs.ansible.com/ansible/latest/reference_appendices/YAMLSyntax.html).
 
 ## Keywords
 
