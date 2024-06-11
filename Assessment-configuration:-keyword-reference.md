@@ -524,19 +524,7 @@ This keyword represents a single task, and has information about specific instru
 
 - [`type`](#type)
 - [`choice`](#choice)
-
-**Example of `task`**:
-
-```yaml
-1:
-  a:
-    i:
-      tasks:
-      - task: ...
-      - task: ...
-      - task: ...
-      ...
-```
+- [optional][`lines`](#lines)
 
 **Related topics**:
 - The [`tasks`](#tasks) keyword.
@@ -553,49 +541,39 @@ This represents the type of task.
 **Possible inputs**: 
 
 All the possible task types:
-- [`image`](#image)
-- [`essay with [N] lines`](#essay-with-n-lines)
-- [`code with [N] lines`](#code-with-n-lines)
+- [`essay`](#essay)
+- [`code`](#code)
 - [`multiple choice select one`](#multiple-choice-select-one)
 - [`multiple choice select several`](#multiple-choice-select-several)
 - [`integer from [N] to [M]`](#integer-from-n-to-m)
-- [`flag [with ornament]`](#flag-with-ornament)
+- [`flag`](#flag-with-ornament)
 
 The possible inputs for `type` are:
-#### `image`
 
-This represents an image upload, or a file upload in general. Supported image formats are JPG, PNG and HEIF. Other supported file types are PDF, ZIP and plain text files with extensions `.cpp`, `.h`, `.hpp`, `.py` and `.pl`, representing source code files for coding tasks. 
+#### `essay`
 
-**Example of `type:image`**:
+This represents a text area for an answer in plain text. The optional `tasks:task:lines` keyword is used to specify the height of the text area in terms of number of lines (default is 5).
 
-```yaml
-tasks:
-  - task: "Draw Darth Vader's helmet:"
-          type: image
-```
-
-#### `essay with [N] lines`
-
-This represents a text area for an answer in plain text, where N is the height of the text area in terms of number of lines.
-
-**Example of `type:essay with [N] lines`**:
+**Example of `type:essay`**:
 
 ```yaml
 tasks:
   - task: "What's the **best** lightsaber EVER, and why have you just thought of Darth Maul's double lightsaber?"
-          type: essay with 3 lines
+    type: essay
+    lines: 2
 ```
 
 #### `code with [N] lines`
 
-This represents a text area to type code or pseudo-code to complete coding tasks. The code will be rendered as _monospaced_ to properly support indentation.
+This represents a text area to type code or pseudo-code to complete coding tasks. The code will be rendered as _monospaced_ to properly support indentation. The optional `tasks:task:lines` keyword is used to specify the height of the text area in terms of number of lines (default is 5).
 
-**Example of `type:code with [N] lines`**:
+**Example of `type:code`**:
 
 ```yaml
 tasks:
   - task: "Write the QuickSort algorithm in pseudo-code below."
-          type: code with 10 lines
+    type: code
+    lines: 10
 ```
 
 #### `multiple choice select one`
@@ -654,18 +632,31 @@ This represents a task where the student is required to provide an integer numbe
           type: integer from 400 to 500
 ```
 
-#### `flag [with ornament]`
+#### `flag`
 
-This represents a numeric flag. The ornament (displayed as curly braces around the input field) is optional. 
+This represents a numeric flag.
 
 **Note**: this task-type is as of today used exclusively by 60015 (Networks and Web Security).
 
-**Example of `type:flag with ornament`**:
+**Example of `type:flag`**:
 
 ```yaml
 tasks:
   - task: "Report the flag you found in the malicious code:"
-          type: flag with ornament
+    type: flag
+```
+
+### `lines`
+
+This is the optional value indicating the number of rows to inject in the text area field for the rendering of [`type:essay`](#essay) and [`type:code`](#code) tasks. When not specified, the default value for the number of lines is 5.
+
+**Example of `lines`**:
+
+```yaml
+tasks:
+  - task: "What's the **best** lightsaber EVER, and why have you just thought of Darth Maul's double lightsaber?"
+    type: essay
+    lines: 2
 ```
 
 ### `choices`
