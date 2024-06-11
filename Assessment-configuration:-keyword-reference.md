@@ -49,16 +49,17 @@ An exam YAML configuration includes:
   | [`instructions`](#section-instructions)     | General instructions for the student about the section. |
   | [`maximum mark`](#maximum-mark)             | Maximum mark which can be assigned to the section. |
   | [`tasks`](#tasks)                           | List of tasks to be undertaken by the student to complete the section. |
-  | [`tasks:task`](#taskstask)                  | Specific task to be undertaken by the student to complete the section. |
 
   
-- **Tasks** of a section, configured with [task keywords](#task-keywords):<a name="task-keyword-list"></a>
+- **Tasks** of a section, configured with task keywords:<a name="task-keyword-list"></a>
 
   | Keyword                                     | Description |
   | :-------------------------------------------|:------------|
+  | [`instructions`](#taskinstructions)         | The task's instructions. |
   | [`type`](#type)                             | The type of task. |
+  | [`lines`](#lines)                           | Optional number of lines (default 5) for `essay` and `code` tasks. |
   | [`choices`](#choices)                       | The list of choices for tasks which include a choice. |
-  | [`answer`](#answer)                       | The right answer for the task (used for auto-marking procedures). |
+  | [`answer`](#answer)                         | The right answer for the task (used for auto-marking procedures). |
 
   
 ## Global keywords
@@ -484,7 +485,7 @@ This is a list of all the tasks the student can undertake in the current section
 
 **Keyword type**: Section keyword.
 
-**Possible inputs**: A list of [`task`](#task) subkeys.
+**Possible inputs**: A list of task items, each described by [task keywords](#task-keyword-list).
 
 **Example of `tasks`**:
 
@@ -493,37 +494,22 @@ This is a list of all the tasks the student can undertake in the current section
   a:
     i:
       tasks:
-      - task: ...
-      - task: ...
-      - task: ...
+      - instructions: ...
+        type: ...
+      - type: ...
+      - type: ...
       ...
 ```
 
 **Related topics**:
-- The [`task`](#task) keyword.
 - List of all [task keywords](#task-keyword-list).
 
-### `tasks:task`
-
-This keyword represents a single task, and has information about specific instructions for the student to complete it, the task type and the options available for the student.
-
-**Keyword type**: Section keyword.
-
-**Possible inputs**: The `task` subkeys, which correspond to the [`task keywords`](#task-keyword-list):
-
-- [`type`](#type)
-- [`choice`](#choice)
-- [optional][`lines`](#lines)
-
-**Related topics**:
-- The [`tasks`](#tasks) keyword.
-- List of all [task keywords](#task-keyword-list).
 
 ## Task keywords
 
 ### `type`
 
-This represents the type of task.
+This required keyword represents the task type.
 
 **Keyword type**: Task keyword.
 
@@ -541,26 +527,26 @@ The possible inputs for `type` are:
 
 #### `essay`
 
-This represents a text area for an answer in plain text. The optional `tasks:task:lines` keyword is used to specify the height of the text area in terms of number of lines (default is 5).
+This represents a text area for an answer in plain text. The optional `tasks:[task]:lines` keyword is used to specify the height of the text area in terms of number of lines (default is 5).
 
 **Example of `type:essay`**:
 
 ```yaml
 tasks:
-  - task: "What's the **best** lightsaber EVER, and why have you just thought of Darth Maul's double lightsaber?"
+  - instructions: "What's the **best** lightsaber EVER, and why have you just thought of Darth Maul's double lightsaber?"
     type: essay
     lines: 2
 ```
 
 #### `code`
 
-This represents a text area to type code or pseudo-code to complete coding tasks. The code will be rendered as _monospaced_ to properly support indentation. The optional `tasks:task:lines` keyword is used to specify the height of the text area in terms of number of lines (default is 5).
+This represents a text area to type code or pseudo-code to complete coding tasks. The code will be rendered as _monospaced_ to properly support indentation. The optional `tasks:[task]:lines` keyword is used to specify the height of the text area in terms of number of lines (default is 5).
 
 **Example of `type:code`**:
 
 ```yaml
 tasks:
-  - task: "Write the QuickSort algorithm in pseudo-code below."
+  - instructions: "Write the QuickSort algorithm in pseudo-code below."
     type: code
     lines: 10
 ```
@@ -575,7 +561,7 @@ This represents a multiple choice question where the students has to select _**o
 
 ```yaml
       tasks:
-        - task: "Which of the following animals is a feline?"
+        - instructions: "Which of the following animals is a feline?"
           type: multiple choice select one
           choices:
             ...
@@ -597,7 +583,7 @@ This represents a multiple choice question where the students can select _**mult
 
 ```yaml
       tasks:
-        - task: "Which of the following animals are felines?"
+        - instructions: "Which of the following animals are felines?"
           type: multiple choice select several
           choices:
             ...
@@ -617,7 +603,7 @@ This represents a task where the student is required to provide an integer numbe
 
 ```yaml
       tasks:
-        - task: "What is the smallest prime number between 400 and 500?"
+        - instructions: "What is the smallest prime number between 400 and 500?"
           type: integer from 400 to 500
 ```
 
@@ -631,7 +617,7 @@ This represents a numeric flag.
 
 ```yaml
 tasks:
-  - task: "Report the flag you found in the malicious code:"
+  - instructions: "Report the flag you found in the malicious code:"
     type: flag
 ```
 
@@ -643,7 +629,7 @@ This is the optional value indicating the number of rows to inject in the text a
 
 ```yaml
 tasks:
-  - task: "What's the **best** lightsaber EVER, and why have you just thought of Darth Maul's double lightsaber?"
+  - instructions: "What's the **best** lightsaber EVER, and why have you just thought of Darth Maul's double lightsaber?"
     type: essay
     lines: 2
 ```
@@ -662,7 +648,7 @@ This is list of options presented to the student, if the current task includes a
 
 ```yaml
       tasks:
-        - task: "Which of the following animals is a feline?"
+        - instructions: "Which of the following animals is a feline?"
           type: multiple choice select one
           choices:
             - a: "Dog"
@@ -677,9 +663,21 @@ This is list of options presented to the student, if the current task includes a
 - The [`multiple choice select several`](#multiple-choice-select-several) task type.
 - The [`answer`](#answer) keyword.
 
+### `instructions`
+
+Optional keyword representing the specific instructions for the task:
+
+**Example of `instructions`**:
+
+```yaml
+      tasks:
+        - instructions: "Which of the following animals is a feline?"
+          type: essay
+```
+
 ### `answer`
 
-In case auto-marking, this keyword is used to indicate the amount of marks awarded (or deducted, in case of negative score) when selecting an option in multiple choice questions. 
+In case auto-marking, this optional keyword is used to indicate the amount of marks awarded (or deducted, in case of negative score) when selecting an option in multiple choice questions. 
 
 **Keyword type**: Task keyword.
 
@@ -694,7 +692,7 @@ In case auto-marking, this keyword is used to indicate the amount of marks award
 
 ```yaml
       tasks:
-        - task: "Which of the following animals is a feline?"
+        - instructions: "Which of the following animals is a feline?"
           type: multiple choice select one
           choices:
             - a: "Dog"
