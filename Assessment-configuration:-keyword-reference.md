@@ -19,7 +19,6 @@ An exam YAML configuration includes:
   | [`alternative codes`](#alternative-codes)     | Official alternative codes for the exam course. |
   | [`course name`](#course-name)     | Official name of the exam course. |
   | [`begins`](#begins)     | Date and time when the exam will begin. |
-  | [`ends`](#ends) (deprecated)     | Date and time when the exam will end. |
   | [`duration`](#duration)     | Official exam duration, not including file upload time. |
   | [`upload time`](#upload-time)     | Ddditional time given to upload answers for the exam. |
   | [`extensions`](#extensions)     | List of students who have extensions, with corresponding extra time. |
@@ -162,47 +161,8 @@ begins: 2022-01-10T13:00:00Z
 **Additional details**: The formate used for date and time is a particular case of [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601). But note that the other ISO 8601 formats are currently unsupported. In particular, the time zone must always be **UTC**, which means that in summer the **BST** time zone _cannot_ be used.
 
 **Related topics**:
-- The [`ends`](#ends) keyword (deprecated).
 - The [`duration`](#duration) keyword.
 - The [`upload time`](#upload-time) keyword.
-- The [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601).
-
-### `ends`
-**Note:** this is now **deprecated**. Use [`duration`](#duration) instead.
-
-This indicates the official end date and time of the exam.
-
-**Keyword type**: Global keyword.
-
-**Possible inputs**:
-
-A date and time for the end of the exam. The date and time must be in the **UTC** time zone. 
-
-In particular, it must have the following format:
-```
-yyyy-mm-ddThh:mm:ssZ
-```
-where `T` separates the date from the time of the day, and `Z` is the UTC time zone.
-
-**Example of `ends`**:  
-
-Exam that ends on 10/01/2022 at 12pm UTC time (or GMT).
-```yaml
-ends: 2022-01-10T12:00:00Z
-```
-
-Exam that ends on 10/01/2022 at 4pm BST time (summer time, note the one hour difference with UTC).
-```yaml
-ends: 2022-01-10T15:00:00Z
-```
-
-**Additional details**: The formate used for date and time is a particular case of [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601). But note that the other ISO 8601 formats are currently unsupported. In particular, the time zone must always be **UTC**, which means that in summer the **BST** time zone _cannot_ be used.
-
-**Related topics**:
-
-- The [`duration`](#duration) keyword.
-- The [`upload time`](#upload-time) keyword.
-- The [`begins`](#ends) keyword.
 - The [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601).
 
 ### `duration`
