@@ -665,7 +665,7 @@ This is list of options presented to the student, if the current task includes a
 
 **Keyword type**: Task keyword.
 
-**Possible inputs**: list pairs of unique option IDs and the text to be shown to the student for that option.
+**Possible inputs**: list pairs of lowercase letter (as option ID) and the text to be shown to the student for that option.
 
 **Note**: in order to use _auto-marking_ it is also possible to indicate how many marks are awarded (or deducted) for each answer, by using the [`answer`](#answer) keyword. 
 
@@ -676,11 +676,11 @@ This is list of options presented to the student, if the current task includes a
         - task: "Which of the following animals is a feline?"
           type: multiple choice select one
           choices:
-            - "Option1": "Dog"
-            - "Option2": "Elephant"
-            - "Option3": "Cat"
-            - "Option4": "Crocodile"
-            - "Option5": "Bee"
+            - a: "Dog"
+            - b: "Elephant"
+            - c: "Cat"
+            - d: "Crocodile"
+            - e: "Bee"
 ```
 
 **Related topics**:
@@ -708,15 +708,15 @@ In case auto-marking, this keyword is used to indicate the amount of marks award
         - task: "Which of the following animals is a feline?"
           type: multiple choice select one
           choices:
-            - "Option1": "Dog"
-            - "Option2": "Elephant"
-            - "Option3": "Cat"
-            - "Option4": "Crocodile"
-            - "Option5": "Bee"
+            - a: "Dog"
+            - b: "Elephant"
+            - c: "Cat"
+            - d: "Crocodile"
+            - e: "Bee"
           answer:
-            "Option3": 4
-            "Option4": 1.5
-            "Option5": -2
+            c: 4
+            d: 1.5
+            e": -2
 ```
 
 **Related topics**:
