@@ -563,7 +563,7 @@ tasks:
     lines: 2
 ```
 
-#### `code with [N] lines`
+#### `code`
 
 This represents a text area to type code or pseudo-code to complete coding tasks. The code will be rendered as _monospaced_ to properly support indentation. The optional `tasks:task:lines` keyword is used to specify the height of the text area in terms of number of lines (default is 5).
 
