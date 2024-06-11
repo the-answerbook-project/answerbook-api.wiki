@@ -20,7 +20,7 @@ An exam YAML configuration includes:
   | [`course name`](#course-name)     | Official name of the exam course. |
   | [`begins`](#begins)     | Date and time when the exam will begin. |
   | [`duration`](#duration)     | Official exam duration, not including file upload time. |
-  | [`upload time`](#upload-time)     | Ddditional time given to upload answers for the exam. |
+  | [`upload time`](#upload-time)     | Additional time given to upload answers for the exam. |
   | [`extensions`](#extensions)     | List of students who have extensions, with corresponding extra time. |
   | [`rubric`](#rubric)     | Set of instructions or rules for the student to undertake the exam. |
   | [`labelled subparts`](#labelled-subparts)       | Flag to show/hide labels for question [subparts](#subpart-keywords). |
@@ -216,29 +216,17 @@ upload time: 15
 
 This keyword identifies all students who have time extensions, with corresponding extra time.
 
-This is represented by two lists, one for [extra writing time](#extensionswriting) and one for [extra upload time](#extensionsupload).
-
 **Keyword type**: Global keyword.
 
-**Possible inputs**: The `extensions` subkeys:
-
-- [`extensions:writing`](#extensionswriting)
-- [`extensions:upload`](#extensionsupload)
-
-#### `extensions:writing`
-
-Use `extensions:writing` to list all students having extra time for writing (not including upload), with the corresponding amount of extra time.
-
 **Possible inputs**: pairs of student usernames and corresponding extra time expressed **in minutes** and ending with the  `minutes` keyword.
 
-**Example of `extensions:writing`**:
+**Example of `extensions`**:
 
 ```yaml
 extensions:
-  writing:
-    ac4014: 37 minutes
-    ip914: 24 minutes
-    jsbailey: 10 minutes
+  ac4014: 37 minutes
+  ip914: 24 minutes
+  jsbailey: 10 minutes
 ```
 
 **Related topics**:
@@ -246,30 +234,6 @@ extensions:
 - The [`begins`](#begins) keyword.
 - The [`duration`](#duration) keyword.
 - The [`extensions`](#extensions) keyword.
-- The [`extensions:upload`](#extensions:upload) subkey.
-
-#### `extensions:upload`
-
-Use `extensions:upload` to list all students having extra time for uploading (in particular for file-upload based assessments), with the corresponding amount of extra time.
-
-**Possible inputs**: pairs of student usernames and corresponding extra time expressed **in minutes** and ending with the  `minutes` keyword.
-
-**Example of `extensions:upload`**:
-
-```yaml
-extensions:
-  upload:
-    ac4014: 37 minutes
-    ip914: 24 minutes
-    jsbailey: 10 minutes
-```
-
-**Related topics**:
-
-- The [`begins`](#begins) keyword.
-- The [`duration`](#duration) keyword.
-- The [`extensions`](#extensions) keyword.
-- The [`extensions:writing`](#extensions:writing) subkey.
 
 ### `rubric`
 
